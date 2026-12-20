@@ -9,6 +9,10 @@ Installed 2026-12-21. Project choices that override it, per its own "the user wi
   the owner asked to recreate.
 - The floating nav and the mobile menu are solid, not translucent with blur: the owner asked for
   no glass effects when they asked to remove the "AI traps".
+- Haveli art direction (2026-12-21, owner asked for layered, "modern and classic" animation):
+  a cusped arch with a jaali behind the hero bed, a dye wash from the chosen swatch, a turning jaali
+  medallion behind the exploded layers, stamped block print borders, and a Pink City finale seen
+  through a gate. The arch draws its gold line with stroke-dashoffset, a one-time paint animation.
 
 Followed as written: type scale and named text styles (plus Body 7 at 18/28), spacing tokens,
 8 by 12 main buttons, Tailwind radii, the 0.22/1/0.36/1 curve, the floating compact nav,

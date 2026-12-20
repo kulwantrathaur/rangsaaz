@@ -7,6 +7,7 @@
    ========================================================= */
 :root{
   --bg:#f1d9d2; --ink:#c3446a; --ink2:#6b8a4e; --deep:#6e1f3a; --accent:#b83a60; --base:#f8ede4;
+  --gold:#b4893c;
   --paper:#f6efe4; --paper2:#eee3d3; --text:#23170f; --muted:#6a594d; --line:rgba(35,23,15,.15);
   --display:'Rozha One', 'Times New Roman', serif;
   --sans:'Hind', system-ui, sans-serif;
@@ -194,10 +195,11 @@ main{position:relative;z-index:3}
 .hero-copy-col{align-self:center;max-width:680px;padding-bottom:var(--s-32)}
 .hero-title{margin:var(--s-24) 0;max-width:680px}
 .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
-.ln > span{display:inline-block;transform:translateY(105%);transition:transform 1100ms var(--ease);
-  background-image:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ready .ln > span{transform:none}
-.ready .ln:nth-child(2) > span{transition-delay:120ms}
+.wd{display:inline-block;transform:translate3d(0,108%,0) rotate(3deg);transform-origin:0 100%;
+  transition:transform 1200ms var(--ease) calc(var(--wi) * 90ms + 80ms);
+  background-image:linear-gradient(90deg,#000000,#666666);background-size:var(--lw,100%) 100%;background-position:calc(var(--wx,0px) * -1) 0;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.ready .wd{transform:none}
 .hero-copy{color:var(--muted);max-width:680px}
 .hero-cta{display:flex;align-items:center;gap:var(--s-24);margin-top:var(--s-32);flex-wrap:wrap}
 .hero-facts{list-style:none;display:flex;gap:var(--s-40);margin-top:var(--s-40);padding-top:var(--s-24);border-top:1px solid var(--line)}
@@ -211,7 +213,7 @@ main{position:relative;z-index:3}
 .slot{flex:1;min-height:280px}
 
 /* picker */
-.hero-picker{display:flex;flex-direction:column;gap:var(--s-16);padding:var(--s-16) 0 var(--s-4);border-top:1px solid var(--line);position:relative;z-index:2;background:var(--page);transition:background-color var(--dye) var(--ease)}
+.hero-picker{display:flex;flex-direction:column;gap:var(--s-16);padding:var(--s-16) 0 var(--s-4);border-top:1px solid var(--line);position:relative;z-index:2;background:var(--page);transition:background-color 250ms var(--ease)}
 .picker-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-24)}
 .look-index{letter-spacing:.24em;color:var(--muted)}
 .look-name{position:relative;height:44px;overflow:hidden;margin-top:var(--s-2)}
@@ -277,11 +279,16 @@ main{position:relative;z-index:3}
 
 /* ---------- content ---------- */
 .content{position:relative;z-index:5;background:var(--paper)}
-.strip{height:24px;background-repeat:repeat-x;background-size:auto 100%;background-color:var(--deep);transition:background-color var(--dye) var(--ease)}
+.strip{height:24px;display:flex;overflow:hidden;background-color:var(--deep);transition:background-color var(--dye) var(--ease)}
+.strip i{flex:none;width:48px;height:24px;background:var(--strip) center/100% 100%;opacity:0;transform:scale(1.35)}
+.strip.stamped i{animation:stampIn 420ms var(--ease) forwards;animation-delay:calc(var(--k) * 26ms)}
+@keyframes stampIn{60%{opacity:1;transform:scale(.97)}to{opacity:1;transform:none}}
 .sec{padding:var(--s-96) var(--pad)}
 .sec-head{max-width:780px;margin-bottom:var(--s-64)}
 .sec-head h2,.builder-form h2,.fit-statement h2{margin-top:var(--s-16)}
 .sec-lede{margin-top:var(--s-24);color:var(--muted);max-width:560px}
+.sec-head::after{content:"";display:block;width:64px;height:1px;margin-top:var(--s-24);background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1100ms var(--ease) 250ms}
+.sec-head.in::after{transform:scaleX(1)}
 
 /* reveals: sections rise 32px (skill B7). Text is never hidden, at the owner's request */
 .js .reveal{transform:translate3d(0,32px,0);transition:transform var(--dur-reveal) var(--ease) var(--stagger,0ms)}
@@ -299,10 +306,12 @@ main{position:relative;z-index:3}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-48) var(--s-24)}
 .card{display:flex;flex-direction:column;cursor:pointer}
 .card:first-child{grid-column:span 2;grid-row:span 2}
-.card-img{position:relative;overflow:hidden;border-radius:2px;background:var(--bg);transition:background-color var(--dye) var(--ease),opacity var(--dur-reveal) var(--ease)}
-.card-img canvas{width:100%;height:auto;aspect-ratio:5/4;transition:transform var(--dur) var(--ease)}
-.card:hover .card-img canvas{transform:scale(1.04)}
-.card:active .card-img canvas{transform:scale(.98)}
+.card{perspective:1100px}
+.card-img{position:relative;overflow:hidden;border-radius:2px;background:var(--bg);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:background-color var(--dye) var(--ease),opacity var(--dur-reveal) var(--ease),transform var(--dur) var(--ease)}
+.card-img canvas{width:100%;height:auto;aspect-ratio:5/4;translate:var(--tx,0) var(--ty,0);transition:scale var(--dur) var(--ease),translate var(--dur) var(--ease)}
+.card:hover .card-img canvas{scale:1.06}
+.card:active .card-img{scale:.98}
 .card .tag{display:block;letter-spacing:.16em;text-transform:uppercase;color:var(--deep);margin-top:var(--s-16)}
 .card h3{margin-top:var(--s-12)}
 .card .tag + h3{margin-top:var(--s-4)}
@@ -364,7 +373,7 @@ main{position:relative;z-index:3}
 /* prints */
 .prints{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-24)}
 .print{display:flex;flex-direction:column}
-.print .tile{aspect-ratio:3/4;border-radius:2px;background-size:210px;background-position:center;position:relative;overflow:hidden;cursor:zoom-in}
+.print .tile{aspect-ratio:3/4;border-radius:9999px 9999px 2px 2px;background-size:210px;background-position:center;position:relative;overflow:hidden;cursor:zoom-in}
 .print .info{padding-top:var(--s-16)}
 .print p{color:var(--muted);margin-top:var(--s-4)}
 .print .dots{display:flex;gap:var(--s-8);margin-top:var(--s-16)}
@@ -475,6 +484,107 @@ td:first-child{font-weight:600}
 .toast{position:fixed;left:50%;bottom:var(--s-32);z-index:90;transform:translate(-50%,140px);background:var(--text);color:var(--paper);padding:var(--s-12) var(--s-24);border-radius:2px;transition:transform 600ms var(--ease);max-width:calc(100vw - 32px);text-align:center}
 .toast.on{transform:translate(-50%,0)}
 
+
+/* =========================================================
+   Haveli layers: the dye wash, the arch around the bed, the jaali behind the layers
+   ========================================================= */
+.wash{position:absolute;border-radius:50%;transform:scale(0);will-change:transform;pointer-events:none}
+body.washing{background-color:var(--wash-old)!important;transition:none!important}
+body.washed{transition:none!important}
+body.washing .hero-picker{background:transparent;transition:none}
+.haveli{position:absolute;left:0;top:0;transform-origin:50% 80%;will-change:transform,opacity}
+.arch-svg{display:block;overflow:visible}
+.a-fill{fill:color-mix(in srgb,var(--deep) 8%,transparent);opacity:0;transition:opacity 1400ms var(--ease) 500ms}
+.a-jaali{opacity:0;transition:opacity 1800ms var(--ease) 1100ms}
+.jl{fill:none;stroke:var(--deep);stroke-width:.7;opacity:.2}
+.jd{fill:var(--deep);opacity:.16}
+.a-line{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2400ms var(--ease) 250ms}
+.a-outer{stroke-width:.8;opacity:.65;transition-delay:650ms}
+.a-fin{fill:var(--gold);opacity:0;transform:translateY(8px);transform-box:fill-box;transition:opacity 700ms var(--ease) 2000ms,transform 900ms var(--ease) 2000ms}
+.ready .a-fill,.ready .a-jaali{opacity:1}
+.ready .a-line{stroke-dashoffset:0}
+.ready .a-fin{opacity:1;transform:none}
+.jaali{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity;pointer-events:none}
+.jaali-svg{display:block;width:100%;height:100%;animation:jaaliTurn 200s linear infinite;animation-play-state:paused}
+.jaali.on .jaali-svg{animation-play-state:running}
+.jg *{fill:none;stroke:var(--deep);stroke-width:.45;opacity:.24}
+@keyframes jaaliTurn{to{transform:rotate(360deg)}}
+
+/* =========================================================
+   The Pink City: layered skyline seen through a gate in the dye colour
+   ========================================================= */
+.city{--sky:color-mix(in srgb,var(--bg) 55%,#ffffff);position:relative;height:118vh;min-height:720px;max-height:1100px;overflow:hidden;background:var(--sky);
+  view-timeline:--city;transition:background-color var(--dye) var(--ease)}
+.c-layer{position:absolute;left:0;bottom:0;width:100%;pointer-events:none}
+.c-sun{top:40%;left:64%;width:22vmin;height:22vmin;bottom:auto}
+.c-sun i{display:block;width:100%;height:100%;border-radius:50%;background:color-mix(in srgb,var(--gold) 55%,#f6d9a0);opacity:.85}
+.c-kites{top:4%;height:50%;bottom:auto}
+.kite{position:absolute;display:block}
+.kite svg{display:block;width:100%;height:auto;transform-origin:50% 10%;animation:kiteSway 7s var(--ease) infinite alternate;animation-play-state:paused}
+.city.live .kite svg{animation-play-state:running}
+.k1{left:27%;top:46%;width:40px}
+.k2{left:62%;top:22%;width:30px}.k2 svg{animation-duration:9s;animation-delay:-3s}
+.k3{left:72%;top:58%;width:22px}.k3 svg{animation-duration:6s;animation-delay:-1s}
+@keyframes kiteSway{0%{transform:rotate(-7deg) translate3d(-6px,4px,0)}100%{transform:rotate(8deg) translate3d(8px,-6px,0)}}
+.c-far{height:44%}
+.c-far path{fill:color-mix(in srgb,var(--deep) 16%,var(--sky));transition:fill var(--dye) var(--ease)}
+.c-mid{height:40%}
+.c-mid path{fill:color-mix(in srgb,#d98b72 74%,var(--deep));transition:fill var(--dye) var(--ease)}
+.c-mid .c-win{fill:color-mix(in srgb,#f8e6d6 88%,var(--deep))}
+.c-gate{top:0;height:100%;transform-origin:50% 60%}
+.g-frame{fill:var(--deep);transition:fill var(--dye) var(--ease)}
+.g-line{fill:none;stroke:var(--gold);stroke-width:2.5}
+.g-rose{fill:var(--gold);opacity:.55}
+.city-copy{position:absolute;left:0;right:0;top:20%;z-index:1;display:flex;flex-direction:column;align-items:center;gap:var(--s-24);text-align:center;padding:0 var(--pad)}
+.city-copy h2{max-width:680px}
+.city .c-gate{z-index:2}
+
+.night .city{--sky:#131209;--text:#f6ecdc;color:var(--text)}
+.night .city .kicker{color:#f2c879}
+.night .c-sun i{background:#efe6d2;opacity:.9;transform:scale(.62)}
+.night .c-far path{fill:color-mix(in srgb,#ffffff 7%,#131209)}
+.night .c-mid path{fill:color-mix(in srgb,var(--deep) 40%,#1F1F1F)}
+.night .c-mid .c-win{fill:#f2c879}
+.night .city .btn.solid{background:#f2c879;color:#1b1206}
+.night .city .btn.solid::before{background:#f6ecdc}
+.night .jg *{stroke:#f2c879}
+.night{--gold:#f2c879}
+
+/* depth on scroll, run by the compositor where the browser supports scroll timelines */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .sec-head .kicker{animation:driftA linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    .sec-head h2{animation:driftB linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    .sec-head .sec-lede{animation:driftC linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    .craft-card{view-timeline:--craft}
+    .craft-card::before{inset:-16%;animation:motifPan linear both;animation-timeline:--craft}
+    .c-sun{animation:citySun linear both;animation-timeline:--city}
+    .c-kites{animation:cityKites linear both;animation-timeline:--city}
+    .c-far{animation:cityFar linear both;animation-timeline:--city}
+    .c-mid{animation:cityMid linear both;animation-timeline:--city}
+    .city-copy{animation:cityCopy linear both;animation-timeline:--city}
+    .c-gate{animation:cityGate linear both;animation-timeline:--city;animation-range:cover 0% cover 52%}
+  }
+}
+@keyframes driftA{from{translate:0 72px}to{translate:0 0}}
+@keyframes driftB{from{translate:0 40px}to{translate:0 0}}
+@keyframes driftC{from{translate:0 96px}to{translate:0 0}}
+@keyframes motifPan{from{translate:0 -9%}to{translate:0 9%}}
+@keyframes citySun{from{translate:0 -38%}to{translate:0 70%}}
+@keyframes cityKites{from{translate:0 -30%}to{translate:0 34%}}
+@keyframes cityFar{from{translate:0 -18%}to{translate:0 16%}}
+@keyframes cityMid{from{translate:0 -9%}to{translate:0 8%}}
+@keyframes cityCopy{from{translate:0 70px}to{translate:0 -70px}}
+@keyframes cityGate{from{scale:1.55}to{scale:1}}
+
+@media (max-width:699px){
+  .city{height:100svh;min-height:640px}
+  .c-far{height:34%}.c-mid{height:30%}
+  .c-sun{left:58%;top:44%;width:30vmin;height:30vmin}
+  .city-copy{top:22%}
+  .k1{width:30px;left:8%;top:66%}.k2{width:24px;left:74%;top:6%}.k3{display:none}
+}
+
 /* =========================================================
    Night (skill B4 dark backgrounds: #131209 page, #1F1F1F panels)
    ========================================================= */
@@ -483,7 +593,7 @@ td:first-child{font-weight:600}
 body.night{--page:#131209}
 .night .hero,.night .layers-sticky,.night .nav:not(.scrolled),.night .menu,.night .labels,.night .layer-tip{
   --text:#f6ecdc;--muted:rgba(246,236,220,.72);--line:rgba(246,236,220,.2);--paper:#1F1F1F;color:var(--text)}
-.night .ln > span{background-image:linear-gradient(90deg,#FFFFFF,#9B9B9B)}
+.night .wd{background-image:linear-gradient(90deg,#FFFFFF,#9B9B9B)}
 .night .hero .kicker,.night .layers .kicker{color:#f2c879}
 .night .hero em,.night .layers em{color:#f2c879}
 .night .look-name .nm small{color:#f2c879}
@@ -622,7 +732,9 @@ body.night::before{opacity:1}
 /* reduced motion: movement becomes a plain opacity change (skill B7) */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;scroll-behavior:auto!important}
-  .js .reveal,.fade-up,.menu a,.ln > span,.loader.done .loader-inner,.bag-panel,.label span{transform:none!important}
+  .js .reveal,.fade-up,.menu a,.wd,.loader.done .loader-inner,.bag-panel,.label span{transform:none!important}
+  .strip i{opacity:1;transform:none}
+  .jaali-svg{animation:none}
   .loader.done{transform:none;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}
   .toast{transform:translate(-50%,0);opacity:0;transition:opacity var(--dur-h) var(--ease)}
   .toast.on{opacity:1}

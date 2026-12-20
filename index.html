@@ -49,6 +49,8 @@
 
   <!-- Fixed 3D stage: the bed is framed into the .slot elements below -->
   <div class="stage" id="stage">
+    <div class="haveli" id="haveli" aria-hidden="true"></div>
+    <div class="jaali" id="jaali" aria-hidden="true"></div>
     <canvas id="bed" role="img" aria-label="3D bed dressed in a Jaipuri block printed fitted sheet, pillow covers and razai"></canvas>
     <div class="labels" id="labels" aria-hidden="true">
       <div class="label left" data-k="quilt"><i></i><span class="caption-5"><b class="title-3">Jaipuri razai</b>Reversible, quilted by hand</span></div>
@@ -238,6 +240,8 @@
         </div>
       </section>
 
+      <div class="strip" aria-hidden="true"></div>
+
       <!-- PRINTS -->
       <section class="sec" id="prints" aria-labelledby="printsTitle">
         <header class="sec-head reveal">
@@ -316,6 +320,8 @@
         </div>
       </section>
 
+      <div class="strip" aria-hidden="true"></div>
+
       <!-- FAQ -->
       <section class="sec faq" id="faq" aria-labelledby="faqTitle">
         <header class="sec-head reveal">
@@ -337,10 +343,12 @@
         </div>
       </section>
 
-      <section class="cta-band reveal" aria-labelledby="ctaTitle">
-        <p class="kicker caption-3">Made to order in Jaipur</p>
-        <h2 class="heading-2" id="ctaTitle">Ready to dress your bed?</h2>
-        <a class="btn solid button-md" href="#build">Build your set</a>
+      <section class="city" id="city" aria-labelledby="ctaTitle">
+        <div class="city-copy">
+          <p class="kicker caption-3">Made to order in the Pink City</p>
+          <h2 class="heading-1" id="ctaTitle">Ready to dress<br>your bed?</h2>
+          <a class="btn solid button-md" href="#build">Build your set</a>
+        </div>
       </section>
 
       <footer class="footer">

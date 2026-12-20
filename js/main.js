@@ -1,5 +1,6 @@
 import { COLOURS, STYLES, LOOKS, motifCanvas, thumbURL, getFabric, drawMotif, hasThumb, primeThumb } from './patterns.js';
 import { createBedScene } from './scene.js';
+import { buildArch, buildJaali, dyeWash, stampStrips, buildCity } from './haveli.js';
 import { setSound, soundOn, thock, chime, whoosh } from './audio.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -152,7 +153,7 @@ function decorate() {
   const mark = markURL(colour);
   $$('.logo-mark').forEach(el => el.style.backgroundImage = `url(${mark})`);
   root.style.setProperty('--motif', `url(${motifURL(style, colour)})`);
-  $('.strip').style.backgroundImage = `url(${stripURL(colour)})`;
+  root.style.setProperty('--strip', `url(${stripURL(colour)})`);
 }
 
 // ---------------- colour name: old and new cross over, so text is always on screen ----------------
@@ -175,9 +176,29 @@ function setName(word, hindi, instant) {
   }));
 }
 
+let pickEl = null, pickT = 0;
+$('#heroPicker').addEventListener('pointerdown', e => { pickEl = e.target.closest('button'); pickT = performance.now(); });
+function washOrigin(colour) {
+  let o = performance.now() - pickT < 1500 && pickEl?.offsetParent ? pickEl : null;
+  if (!o) { const i = LOOKS.findIndex(l => l.colour === colour); const sw = $$('#heroSwatches .sw')[i]; if (sw?.offsetParent) o = sw; }
+  const r = (o || $('#heroSlot')).getBoundingClientRect();
+  return [r.left + r.width / 2, r.top + r.height / 2];
+}
 function setTheme(style, colour, instant) {
+  const prev = state.look && COLOURS[state.look.colour];
   state.look = { style, colour };
   const c = COLOURS[colour];
+  if (!instant && !reduceMotion && prev && prev.bg !== c.bg && document.body.classList.contains('ready') && scrollY < innerHeight * 0.75) {
+    const [x, y] = washOrigin(colour);
+    document.body.style.setProperty('--wash-old', getComputedStyle(document.body).backgroundColor);
+    document.body.classList.add('washing');
+    dyeWash($('#stage'), x, y, c.bg, c.deep).then(({ last, cleanup }) => {
+      if (!last) { cleanup(); return; }
+      document.body.classList.add('washed');
+      document.body.classList.remove('washing');
+      requestAnimationFrame(() => requestAnimationFrame(() => { cleanup(); document.body.classList.remove('washed'); }));
+    });
+  }
   for (const k of ['bg', 'ink', 'ink2', 'deep', 'accent', 'base']) root.style.setProperty('--' + k, c[k]);
   setName(c.name, c.hindi, instant);
   decorate();
@@ -765,12 +786,61 @@ function setHoverLayer(l) {
   });
 })();
 
+// ---------------- hero heading: each word rises on its own ----------------
+const heroTitle = $('#heroTitle');
+let wi = 0;
+$$('.ln > span', heroTitle).forEach(line => {
+  line.innerHTML = line.textContent.trim().split(/\s+/).map(w => `<span class="wd" style="--wi:${wi++}">${w}</span>`).join(' ');
+});
+function layoutTitle() {
+  const t = heroTitle.getBoundingClientRect();
+  heroTitle.style.setProperty('--lw', t.width.toFixed(0) + 'px');
+  $$('.wd', heroTitle).forEach(w => w.style.setProperty('--wx', (w.getBoundingClientRect().left - t.left).toFixed(1) + 'px'));
+}
+document.fonts.ready.then(layoutTitle);
+addEventListener('resize', layoutTitle);
+
+// ---------------- haveli: the arch around the bed, the jaali behind the layers ----------------
+const heroSlotEl = $('#heroSlot'), layersSlotEl = $('#layersSlot');
+const haveliEl = $('#haveli'), jaaliEl = $('#jaali');
+const sizeArch = buildArch(haveliEl);
+buildJaali(jaaliEl);
+let arch = null, jaaliSize = 0, jaaliOn = false;
+function layoutHaveli() {
+  const r = heroSlotEl.getBoundingClientRect();
+  const h = Math.max(200, r.height * 0.96), w = Math.min(r.width * 0.8, h * 0.94);
+  const m = Math.max(10, w * 0.045);
+  sizeArch(w, h);
+  arch = { w, h, m };
+  const lr = layersSlotEl.getBoundingClientRect();
+  jaaliSize = Math.round(Math.min(lr.width, lr.height || lr.width) * 1.05);
+  jaaliEl.style.width = jaaliEl.style.height = jaaliSize + 'px';
+}
+function haveliFrame(hs, ls, y, vh, layersP) {
+  if (hs && arch) {
+    const p = clamp(y / (vh * 0.85));
+    const x = hs.left + hs.width / 2 - arch.w / 2 - arch.m, top = hs.bottom - arch.h - arch.m * 2 - 1;
+    haveliEl.style.transform = `translate3d(${x.toFixed(1)}px, ${top.toFixed(1)}px, 0) scale(${(1 + p * 0.3).toFixed(4)})`;
+    haveliEl.style.opacity = (1 - p * 1.25).toFixed(3);
+  } else if (haveliEl.style.opacity !== '0') haveliEl.style.opacity = '0';
+  let v = 0;
+  if (ls) {
+    v = clamp((y - layersEl.offsetTop + vh * 0.5) / (vh * 0.6)) * (1 - clamp((layersP - 0.9) / 0.1));
+    jaaliEl.style.transform = `translate3d(${(ls.left + ls.width / 2 - jaaliSize / 2).toFixed(1)}px, ${(ls.top + ls.height / 2 - jaaliSize / 2).toFixed(1)}px, 0) scale(${(0.86 + v * 0.14).toFixed(4)})`;
+  }
+  jaaliEl.style.opacity = v.toFixed(3);
+  if ((v > 0) !== jaaliOn) { jaaliOn = v > 0; jaaliEl.classList.toggle('on', jaaliOn); }
+}
+
 // ---------------- scroll ----------------
 const layersEl = $('#layers'), steps = $$('#steps li'), bar = $('#layersBar'), nav = $('#nav'), progress = $('#progress span');
 const stageEl = $('#stage'), contentEl = $('.content');
 let lastLayersP = 0, lastY = 0, navHidden = false, lastIdx = -1;
 function onScroll() {
   const y = scrollY, vh = innerHeight;
+  const hs = y < vh * 1.3 ? heroSlotEl.getBoundingClientRect() : null;
+  const lTop = layersEl.offsetTop;
+  const ls = y > lTop - vh && y < lTop + layersEl.offsetHeight ? layersSlotEl.getBoundingClientRect() : null;
   busy(350);
   // nav steps aside while reading down, returns on the way up
   const dy = y - lastY; lastY = y;
@@ -792,6 +862,7 @@ function onScroll() {
   const idx = layersP < 0.3 ? 0 : layersP < 0.55 ? 1 : layersP < 0.8 ? 2 : 3;
   if (idx !== lastIdx) { lastIdx = idx; steps.forEach((s, i) => s.classList.toggle('on', i === idx)); }
   bar.style.transform = `scaleX(${layersP})`;
+  haveliFrame(hs, ls, y, vh, layersP);
   nav.classList.toggle('scrolled', y > 40);
   progress.style.transform = `scaleX(${clamp(y / (document.documentElement.scrollHeight - vh))})`;
   if (heroP > 0.6) setHoverLayer(null);
@@ -800,7 +871,8 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 
 const stacked = matchMedia('(max-width:1023px), (max-aspect-ratio:1/1)');
-const applySlots = () => scene?.setSlots($('#heroSlot'), $('#layersSlot'), stacked.matches);
+const applySlots = () => { scene?.setSlots($('#heroSlot'), $('#layersSlot'), stacked.matches); layoutHaveli(); onScroll(); };
+addEventListener('resize', () => { layoutHaveli(); onScroll(); });
 applySlots();
 stacked.addEventListener?.('change', applySlots);
 
@@ -808,6 +880,20 @@ stacked.addEventListener?.('change', applySlots);
 $$('.cards .card, .prints .print, .craft-row .craft-card').forEach(el => {
   const i = [...el.parentElement.children].indexOf(el);
   el.style.setProperty('--stagger', `${(i % 5) * 80}ms`);
+});
+
+stampStrips($$('.strip'));
+buildCity($('#city'));
+
+// collection cards lean toward the pointer
+if (finePointer && !reduceMotion) $$('.card').forEach(card => {
+  const img = card.querySelector('.card-img');
+  card.addEventListener('pointermove', e => {
+    const r = img.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    img.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg'); img.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg');
+    img.style.setProperty('--tx', (px * -14).toFixed(1) + 'px'); img.style.setProperty('--ty', (py * -10).toFixed(1) + 'px');
+  });
+  card.addEventListener('pointerleave', () => ['--rx', '--ry', '--tx', '--ty'].forEach(k => img.style.removeProperty(k)));
 });
 
 // reveal on scroll
