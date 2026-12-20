@@ -7,9 +7,11 @@ Installed 2026-12-21. Project choices that override it, per its own "the user wi
 - The page, strip, buttons and cards take on the colour of the chosen print over 1000ms
   (background-color, not only transform and opacity). This is the colour-change effect from the reel
   the owner asked to recreate.
+- The floating nav and the mobile menu are solid, not translucent with blur: the owner asked for
+  no glass effects when they asked to remove the "AI traps".
 
 Followed as written: type scale and named text styles (plus Body 7 at 18/28), spacing tokens,
-8 by 12 main buttons, Tailwind radii, the 0.22/1/0.36/1 curve, the floating translucent nav with blur,
+8 by 12 main buttons, Tailwind radii, the 0.22/1/0.36/1 curve, the floating compact nav,
 the full-height mobile menu, the tagline reveal, the left-to-right hero heading gradient, Phosphor icons,
 the #131209 and #1F1F1F night backgrounds, full states, the 404, og:image and the FAQ with FAQPage schema.
 
