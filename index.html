@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rangsaaz — Jaipuri Pre-Fitted Bedding</title>
+  <meta name="description" content="Hand block-printed Jaipuri pre-fitted bedsheet sets, pillow covers and razai quilts, made in Sanganer.">
+  <meta name="theme-color" content="#f6efe4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236e1f3a'/%3E%3Cpath d='M32 14c5 6 5 11 0 16-5-5-5-10 0-16Zm0 36c-5-6-5-11 0-16 5 5 5 10 0 16ZM14 32c6-5 11-5 16 0-5 5-10 5-16 0Zm36 0c-6 5-11 5-16 0 5-5 10-5 16 0Z' fill='%23f6efe4'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rangsaaz — Jaipuri Pre-Fitted Bedding">
+  <meta property="og:description" content="Hand block-printed fitted bedsheet sets, pillow covers and razai quilts from Sanganer, Jaipur.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="stamp-row">
+        <span class="imp"></span><span class="imp"></span><span class="imp"></span>
+        <div class="block" id="block"><i></i></div>
+      </div>
+      <div class="loader-word" id="loaderWord">Rangsaaz</div>
+      <div class="loader-sub">Hand block-printed in Jaipur</div>
+    </div>
+  </div>
+
+  <a class="skip" href="#sets">Skip to the collection</a>
+  <div class="progress" id="progress" aria-hidden="true"><span></span></div>
+
+  <!-- Fixed 3D stage: the bed is framed into the .slot elements below -->
+  <div class="stage" id="stage">
+    <canvas id="bed" aria-label="3D bed dressed in a Jaipuri block-printed fitted sheet, pillow covers and razai"></canvas>
+    <div class="labels" id="labels">
+      <div class="label left" data-k="quilt"><i></i><span><b>Jaipuri razai</b>Reversible, hand-quilted</span></div>
+      <div class="label" data-k="cover"><i></i><span><b>Pillow cover</b>Envelope back, no zips</span></div>
+      <div class="label left" data-k="pillow"><i></i><span><b>Your pillow</b>Slips in, stays put</span></div>
+      <div class="label" data-k="sheet"><i></i><span><b>Fitted sheet</b>360° elastic, deep pocket</span></div>
+      <div class="label" data-k="mattress"><i></i><span><b>Your mattress</b>6 to 10 inch depth</span></div>
+    </div>
+  </div>
+  <div class="layer-tip" id="layerTip" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <p class="announce"><span>Free shipping across India above ₹1,499</span><span class="sep" aria-hidden="true">·</span><span class="cod">Cash on delivery available</span></p>
+    <div class="nav-row">
+    <a href="#top" class="logo" aria-label="Rangsaaz home">
+      <span class="logo-mark" id="logoMark"></span>
+      <span class="logo-text">Rangsaaz<small>Jaipur</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#layers">The bed</a>
+      <a href="#sets">Collection</a>
+      <a href="#prints">Prints</a>
+      <a href="#sizes">Sizes</a>
+      <a href="#craft">Craft</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="soundBtn" aria-label="Play tanpura" aria-pressed="false" title="Sound">
+        <span class="bars"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="icon-btn" id="nightBtn" aria-label="Switch to night" aria-pressed="false" title="Day / night">
+        <svg viewBox="0 0 24 24" width="18" height="18" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" class="moon" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <button class="bag-btn" id="bagBtn" aria-label="Open bag">
+        <span>Bag</span><em id="bagCount">0</em>
+      </button>
+    </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-copy-col">
+        <p class="kicker fade-up">Hand block-printed in Sanganer, Jaipur</p>
+        <h1 class="hero-title">
+          <span class="ln"><span>Every layer,</span></span>
+          <span class="ln"><span><em>beautifully</em> fitted.</span></span>
+        </h1>
+        <p class="hero-copy fade-up d1">Pre-fitted bedsheet sets with matching pillow covers and razai quilts, printed by hand with carved wooden blocks. Slip it on. It stays on.</p>
+        <div class="hero-cta fade-up d2">
+          <a class="btn solid" href="#build">Build your set</a>
+          <a class="btn line" href="#layers">See every layer</a>
+        </div>
+        <ul class="hero-facts fade-up d3">
+          <li><b>360°</b><span>Elastic fit</span></li>
+          <li><b>300</b><span>Thread count</span></li>
+          <li><b>Azo-free</b><span>Dyes</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-stage">
+        <div class="slot" id="heroSlot" aria-hidden="true"></div>
+        <div class="hero-picker fade-up d3" id="heroPicker">
+          <div class="picker-head">
+            <div class="look-title">
+              <span class="look-index" id="lookIndex">01 / 05</span>
+              <h2 class="look-name" id="lookName"><span class="nm">Gulabi</span></h2>
+              <p class="look-style" id="lookStyle">Gulab Butti</p>
+            </div>
+            <div class="mode-switch" role="tablist" aria-label="Picker mode">
+              <button class="on" data-mode="looks" role="tab" aria-selected="true">Curated</button>
+              <button data-mode="studio" role="tab" aria-selected="false">Mix &amp; match</button>
+              <i class="mode-pill" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="swatches" id="heroSwatches" role="radiogroup" aria-label="Choose a look"></div>
+          <div class="studio" id="studio">
+            <div class="layer-tabs" id="layerTabs" role="group" aria-label="Choose a layer">
+              <button data-layer="all" class="on">Whole bed</button>
+              <button data-layer="sheet">Sheet</button>
+              <button data-layer="pillow">Covers</button>
+              <button data-layer="quilt">Razai</button>
+            </div>
+            <div class="studio-rows">
+              <div class="studio-row" id="studioStyles" role="group" aria-label="Print"></div>
+              <div class="studio-row colours" id="studioColours" role="group" aria-label="Colour"></div>
+            </div>
+            <p class="studio-hint" id="studioHint">Tip: tap a layer on the bed to select it.</p>
+          </div>
+          <div class="look-price">Complete bed from <b>₹3,490</b><a href="#build" class="text-link">Customise</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYERS -->
+    <section class="layers" id="layers">
+      <div class="layers-sticky">
+        <div class="layers-copy">
+          <p class="kicker">Anatomy of the bed</p>
+          <h2>Every layer is on show.</h2>
+          <ol class="steps" id="steps">
+            <li><span>01</span><div><b>The razai</b><p>Reversible cotton voile, hand-quilted in a diamond stitch. Light enough for a Jaipur summer.</p></div></li>
+            <li><span>02</span><div><b>Pillow covers</b><p>Printed border on all four sides, envelope back. Sold in sets or as separates.</p></div></li>
+            <li><span>03</span><div><b>The fitted sheet</b><p>360° elastic with deep corner pockets. It hooks over the mattress and never comes untucked.</p></div></li>
+            <li><span>04</span><div><b>Your mattress</b><p>Choose 6, 8 or 10 inch depth, in single, double, queen or king.</p></div></li>
+          </ol>
+          <div class="layers-progress" aria-hidden="true"><span id="layersBar"></span></div>
+        </div>
+        <div class="slot" id="layersSlot" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div class="content">
+      <div class="strip" aria-hidden="true"></div>
+      <ul class="trust">
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><b>Ships in 48 hours</b><span>Packed by hand in Jaipur</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="16" rx="1"/><path d="M4 13h24M9 19h6"/></svg><div><b>Cash on delivery</b><span>Or UPI and cards</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16a10 10 0 1 0 3-7M6 5v5h5"/></svg><div><b>7-day easy exchange</b><span>If the fit is not right</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c6 7 9 11 9 15a9 9 0 0 1-18 0c0-4 3-8 9-15Z"/></svg><div><b>Azo-free dyes</b><span>Gentle on skin, safe to wash</span></div></li>
+      </ul>
+
+      <!-- COLLECTION -->
+      <section class="sec" id="sets">
+        <header class="sec-head reveal">
+          <p class="kicker">The collection</p>
+          <h2>Dress the whole bed, <em>or just a piece of it.</em></h2>
+          <p class="sec-lede">Every print comes as a full set or as separates: fitted sheets, pillow covers and quilts, in every size.</p>
+        </header>
+        <div class="cards" id="setCards"></div>
+      </section>
+
+      <!-- BUILDER -->
+      <section class="sec builder" id="build">
+        <div class="builder-preview reveal">
+          <div class="preview-frame">
+            <canvas id="flatlay" width="1000" height="800" aria-label="Preview of your set"></canvas>
+          </div>
+          <p class="preview-badge" id="previewBadge">Gulabi Gulab Butti</p>
+          <p class="preview-note">Printed by hand, so small shifts in the pattern are part of the craft.</p>
+        </div>
+        <div class="builder-form reveal">
+          <p class="kicker">Made to your bed</p>
+          <h2>Build your set</h2>
+          <div class="field"><p class="field-label">1. What do you need?</p><div class="chips" id="prodChips"></div></div>
+          <div class="field"><p class="field-label">2. Print</p><div class="style-chips" id="styleChips"></div></div>
+          <div class="field"><p class="field-label">3. Colour</p><div class="colour-dots" id="colourDots"></div></div>
+          <div class="mix-note" id="mixNote" hidden></div>
+          <div class="field"><p class="field-label">4. Size</p><div class="chips" id="sizeChips"></div>
+            <details class="measure" id="measure">
+              <summary>Not sure? Find your size from your mattress</summary>
+              <div class="measure-body">
+                <label>Width<input type="number" id="mW" min="20" max="100" placeholder="60" inputmode="decimal"><span>in</span></label>
+                <label>Length<input type="number" id="mL" min="60" max="100" placeholder="78" inputmode="decimal"><span>in</span></label>
+                <label>Depth<input type="number" id="mH" min="3" max="16" placeholder="8" inputmode="decimal"><span>in</span></label>
+                <button class="btn line small" id="mGo" type="button">Find my fit</button>
+              </div>
+              <p class="measure-out" id="mOut" aria-live="polite"></p>
+            </details>
+          </div>
+          <div class="field" id="depthField"><p class="field-label">5. Mattress depth</p><div class="chips" id="depthChips"></div></div>
+          <div class="summary">
+            <div><span>Your set</span><b id="sumName"></b><small id="sumIncl"></small></div>
+            <div class="price" id="sumPrice"></div>
+          </div>
+          <div class="buy-row">
+            <div class="qty"><button id="qMinus" aria-label="Fewer">−</button><span id="qVal">1</span><button id="qPlus" aria-label="More">+</button></div>
+            <button class="btn solid wide" id="addBag">Add to bag</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRINTS -->
+      <section class="sec" id="prints">
+        <header class="sec-head reveal">
+          <p class="kicker">Print library</p>
+          <h2>Five blocks, five colours, <em>twenty-five beds.</em></h2>
+          <p class="sec-lede">Choose a colour on any print, then see it dressed on the bed.</p>
+        </header>
+        <div class="prints" id="printCards"></div>
+      </section>
+
+      <!-- THE FIT -->
+      <section class="sec fit" id="fit">
+        <div class="fit-statement reveal">
+          <p class="kicker">Why pre-fitted</p>
+          <h2>Pull over two corners. Then the other two. <em>That is all.</em></h2>
+        </div>
+        <ol class="fit-list reveal">
+          <li><span>I</span><div><h3>On in thirty seconds</h3><p>Elastic runs all the way round the sheet, so there is nothing to tuck and nothing to fold.</p></div></li>
+          <li><span>II</span><div><h3>Never comes untucked</h3><p>Deep corner pockets hold the mattress, and the sheet stays smooth through the night.</p></div></li>
+          <li><span>III</span><div><h3>Matched as a set</h3><p>Sheet, covers and razai are printed from the same blocks in the same dye lot.</p></div></li>
+        </ol>
+      </section>
+
+      <!-- SIZES -->
+      <section class="sec sizes" id="sizes">
+        <header class="sec-head reveal">
+          <p class="kicker">Size guide</p>
+          <h2>Measured for <em>Indian beds.</em></h2>
+        </header>
+        <div class="size-tables reveal">
+          <div class="tbl">
+            <h3>Fitted sheets and sets</h3>
+            <div class="tbl-scroll"><table><thead><tr><th>Size</th><th>Mattress</th><th>Feet</th><th>Pillow covers</th></tr></thead>
+              <tbody>
+                <tr><td>Single</td><td>36 × 78 in</td><td>3 × 6.5 ft</td><td>1 standard</td></tr>
+                <tr><td>Double</td><td>54 × 78 in</td><td>4.5 × 6.5 ft</td><td>2 standard</td></tr>
+                <tr><td>Queen</td><td>60 × 78 in</td><td>5 × 6.5 ft</td><td>2 queen</td></tr>
+                <tr><td>King</td><td>72 × 78 in</td><td>6 × 6.5 ft</td><td>2 king</td></tr>
+              </tbody></table></div>
+            <p class="tbl-note">Every fitted sheet comes with a 6, 8 or 10 inch pocket.</p>
+          </div>
+          <div class="tbl">
+            <h3>Pillow covers, in pairs</h3>
+            <table><thead><tr><th>Size</th><th>Dimensions</th></tr></thead>
+              <tbody>
+                <tr><td>Standard</td><td>17 × 27 in</td></tr>
+                <tr><td>Queen</td><td>20 × 30 in</td></tr>
+                <tr><td>King</td><td>20 × 36 in</td></tr>
+                <tr><td>Euro</td><td>26 × 26 in</td></tr>
+                <tr><td>Cushion</td><td>16 × 16 in</td></tr>
+              </tbody></table>
+          </div>
+          <div class="tbl">
+            <h3>Razai quilts</h3>
+            <table><thead><tr><th>Size</th><th>Dimensions</th></tr></thead>
+              <tbody>
+                <tr><td>Single</td><td>60 × 90 in</td></tr>
+                <tr><td>Double</td><td>90 × 100 in</td></tr>
+                <tr><td>King</td><td>100 × 108 in</td></tr>
+              </tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRAFT -->
+      <section class="sec craft" id="craft">
+        <header class="sec-head reveal">
+          <p class="kicker">The craft</p>
+          <h2>Wood, dye, hands <em>and the Rajasthan sun.</em></h2>
+        </header>
+        <div class="craft-row">
+          <article class="craft-card reveal"><span class="n">01</span><h3>Carve</h3><p>Each motif is carved by hand into a sheesham wood block, one block for every colour.</p></article>
+          <article class="craft-card reveal"><span class="n">02</span><h3>Dye</h3><p>Azo-free and natural dyes: indigo, madder, turmeric and pomegranate rind.</p></article>
+          <article class="craft-card reveal"><span class="n">03</span><h3>Stamp</h3><p>The printer lines up every repeat by eye, stamping thousands of times per sheet.</p></article>
+          <article class="craft-card reveal"><span class="n">04</span><h3>Sun-dry</h3><p>Washed and dried in the open sun, which sets the colour and softens the cotton.</p></article>
+        </div>
+      </section>
+
+      <section class="sec faq" id="faq">
+        <header class="sec-head reveal">
+          <p class="kicker">Questions</p>
+          <h2>Before you <em>order.</em></h2>
+        </header>
+        <div class="faq-list reveal">
+          <details><summary>Will it fit my mattress?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Choose your bed size and your mattress depth: 6, 8 or 10 inches. The elastic runs all the way round, so a fitted sheet stays snug even if your mattress is an inch or two off a standard size. The size finder in the builder can work it out from your measurements.</p></div></details>
+          <details><summary>Will the colours run in the wash?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Every piece is washed and sun-dried after printing to set the dye. Wash the first time on its own in cold water, then with similar colours. Dry in shade to keep the colours bright.</p></div></details>
+          <details><summary>Can I mix prints across the set?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Yes. Use Mix &amp; match at the top of the page to give the sheet, covers and razai their own print and colour. Your mix carries into the builder and your bag.</p></div></details>
+          <details><summary>Do you make custom sizes?<i aria-hidden="true"></i></summary><div class="faq-a"><p>We can cut custom widths, lengths and deeper pockets. Message us on WhatsApp with your mattress size and we will confirm a price.</p></div></details>
+          <details><summary>How long does delivery take?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Orders are packed within 48 hours and usually arrive in 3 to 7 days, depending on your city.</p></div></details>
+        </div>
+      </section>
+
+      <section class="cta-band reveal">
+        <p class="kicker">Made to order in Jaipur</p>
+        <h2>Ready to dress your bed?</h2>
+        <a class="btn solid" href="#build">Build your set</a>
+      </section>
+
+      <footer class="footer">
+        <div class="f-brand"><span class="logo-mark" id="logoMark2"></span><div><b>Rangsaaz</b><p>Jaipuri pre-fitted bedding,<br>printed by hand in Sanganer.</p></div></div>
+        <div class="f-col"><h4>Shop</h4><a href="#sets">Complete bed</a><a href="#sets">Fitted sets</a><a href="#sets">Pillow covers</a><a href="#sets">Razai quilts</a></div>
+        <div class="f-col"><h4>Help</h4><a href="#sizes">Size guide</a><a href="#faq">FAQ</a><a href="#craft">Care and craft</a><a href="#" id="waFooter" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+        <form class="f-news" id="newsForm" novalidate>
+          <h4>New prints, first</h4>
+          <p>One letter a month when a new block comes off the bench.</p>
+          <div class="news-row"><label class="sr" for="newsEmail">Email address</label><input id="newsEmail" type="email" placeholder="Your email" autocomplete="email" required><button class="btn solid small" type="submit">Join</button></div>
+          <p class="news-msg" id="newsMsg" aria-live="polite"></p>
+        </form>
+        <div class="f-note"><span>© <span id="yr"></span> Rangsaaz. Prices are indicative.</span><nav aria-label="Policies"><a href="#">Shipping</a><a href="#">Returns and exchange</a><a href="#">Privacy</a><a href="#">Terms</a></nav></div>
+      </footer>
+    </div>
+  </main>
+
+  <aside class="bag" id="bag" aria-hidden="true">
+    <div class="bag-panel" role="dialog" aria-label="Your bag">
+      <header><h3>Your bag</h3><button id="bagClose" aria-label="Close bag">Close</button></header>
+      <ul id="bagList"></ul>
+      <footer>
+        <div class="bag-total"><span>Total</span><b id="bagTotal">₹0</b></div>
+        <a class="btn solid wide" id="bagCheckout" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </footer>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
