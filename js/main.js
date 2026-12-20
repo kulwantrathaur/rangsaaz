@@ -44,15 +44,15 @@ const PILLOW_SIZES = [
 ];
 const DEPTHS = [{ id: '6', name: '6 inch', add: 0 }, { id: '8', name: '8 inch', add: 100 }, { id: '10', name: '10 inch', add: 200 }];
 const PRODUCTS = [
-  { id: 'complete', name: 'The Complete Bed', incl: 'Fitted sheet + 2 pillow covers + reversible razai', sizes: BED_SIZES, depth: true,
+  { id: 'complete', name: 'The complete bed', incl: 'Fitted sheet, pillow covers and a reversible razai', sizes: BED_SIZES, depth: true,
     price: { single: 3490, double: 4190, queen: 4690, king: 5190 }, tag: 'Bestseller', layers: ['sheet', 'pillow', 'quilt'] },
-  { id: 'set', name: 'Fitted Bedsheet Set', incl: 'Fitted sheet + 2 pillow covers', sizes: BED_SIZES, depth: true,
+  { id: 'set', name: 'Fitted bedsheet set', incl: 'Fitted sheet and pillow covers', sizes: BED_SIZES, depth: true,
     price: { single: 1290, double: 1790, queen: 1990, king: 2290 }, layers: ['sheet', 'pillow'] },
-  { id: 'fitted', name: 'Fitted Sheet', incl: 'Fitted sheet with 360° elastic', sizes: BED_SIZES, depth: true,
+  { id: 'fitted', name: 'Fitted sheet', incl: 'Fitted sheet with 360° elastic', sizes: BED_SIZES, depth: true,
     price: { single: 890, double: 1190, queen: 1390, king: 1590 }, layers: ['sheet'] },
-  { id: 'pillow', name: 'Pillow Covers', incl: 'Pair of envelope-back covers', sizes: PILLOW_SIZES, depth: false,
+  { id: 'pillow', name: 'Pillow covers', incl: 'A pair of covers with an envelope back', sizes: PILLOW_SIZES, depth: false,
     price: { std: 390, queen: 450, king: 520, euro: 560, cushion: 320 }, layers: ['pillow'] },
-  { id: 'quilt', name: 'Jaipuri Razai', incl: 'Hand-quilted reversible cotton quilt', sizes: QUILT_SIZES, depth: false,
+  { id: 'quilt', name: 'Jaipuri razai', incl: 'Reversible cotton quilt, quilted by hand', sizes: QUILT_SIZES, depth: false,
     price: { single: 1890, double: 2690, king: 3190 }, layers: ['quilt'] },
 ];
 const LAYER_NAMES = { sheet: 'Fitted sheet', pillow: 'Pillow covers', quilt: 'Razai' };
@@ -227,8 +227,8 @@ function currentLayerLook() { return state.layer === 'all' ? state.mix.sheet : s
 function placePill() {
   const on = $('.mode-switch button.on'); if (!on) return;
   const sw = $('.mode-switch');
-  sw.style.setProperty('--pw', on.offsetWidth + 'px');
-  sw.style.setProperty('--px', (on.offsetLeft - 3) + 'px');
+  sw.style.setProperty('--sx', (on.offsetWidth / 100).toFixed(4));
+  sw.style.setProperty('--px', (on.offsetLeft - 4) + 'px');
 }
 addEventListener('resize', placePill);
 function setMode(mode) {
@@ -300,7 +300,7 @@ function updatePicker() {
     $('#studioHint').textContent = state.layer === 'all' ? 'Tip: tap a layer on the bed to style it on its own.' : `Styling the ${LAYER_NAMES[state.layer].toLowerCase()} only.`;
   } else {
     $('#lookIndex').textContent = idx >= 0 && !mixed ? `0${idx + 1} / 0${LOOKS.length}` : (mixed ? 'Your mix' : 'Your pick');
-    styleEl.textContent = mixed ? 'A mixed set. Open Mix & match to keep styling.' : `${STYLES[style].name} · ${STYLES[style].note}`;
+    styleEl.textContent = mixed ? 'A mixed set. Open Mix and match to keep styling.' : `${STYLES[style].name} · ${STYLES[style].note}`;
   }
   $$('.sw', swWrap).forEach((b, i) => {
     const on = i === idx && !mixed;
@@ -467,9 +467,9 @@ PRODUCTS.forEach(p => {
   const el = document.createElement('article');
   el.className = 'card reveal';
   el.innerHTML = `<div class="card-img img-reveal"><canvas width="${p.tag ? 1000 : 500}" height="${p.tag ? 800 : 400}"></canvas></div>
-    ${p.tag ? `<span class="tag">Most loved</span>` : ''}
-    <h3>${p.name}</h3><p>${p.incl}</p>
-    <div class="row"><b><small>from</small>${inr(minPrice(p))}</b><button class="text-link">Customise</button></div>`;
+    ${p.tag ? `<span class="tag caption-3">Most loved</span>` : ''}
+    <h3 class="${p.tag ? 'heading-4' : 'heading-5'}">${p.name}</h3><p class="body-6">${p.incl}</p>
+    <div class="row"><b class="heading-6"><small class="caption-2">from</small>${inr(minPrice(p))}</b><span class="text-link title-4">Customise</span></div>`;
   el.addEventListener('click', () => {
     selectProduct(p.id);
     scrollToTarget($('#build'));
@@ -490,13 +490,13 @@ function selectProduct(id) {
   renderBuilder();
 }
 PRODUCTS.forEach(p => {
-  const b = document.createElement('button'); b.className = 'chip'; b.dataset.id = p.id;
-  b.innerHTML = `${p.name}<small>from ${inr(minPrice(p))}</small>`;
+  const b = document.createElement('button'); b.className = 'chip body-4'; b.dataset.id = p.id;
+  b.innerHTML = `${p.name}<small class="caption-5">from ${inr(minPrice(p))}</small>`;
   b.onclick = () => selectProduct(p.id);
   prodChips.appendChild(b);
 });
 Object.entries(STYLES).forEach(([id, s]) => {
-  const b = document.createElement('button'); b.className = 'style-chip'; b.dataset.id = id;
+  const b = document.createElement('button'); b.className = 'style-chip title-5'; b.dataset.id = id;
   b.innerHTML = `<i></i>${s.name}`;
   b.onclick = () => { state.auto = false; applyLook(id, state.look.colour); renderBuilder(); };
   styleChips.appendChild(b);
@@ -509,7 +509,7 @@ Object.entries(COLOURS).forEach(([id, c]) => {
 });
 DEPTHS.forEach(d => {
   const b = document.createElement('button'); b.className = 'chip'; b.dataset.id = d.id;
-  b.innerHTML = `${d.name}<small>${d.add ? '+ ' + inr(d.add) : 'included'}</small>`;
+  b.innerHTML = `${d.name}<small class="caption-5">${d.add ? 'add ' + inr(d.add) : 'included'}</small>`;
   b.onclick = () => { state.b.depth = d.id; renderBuilder(); };
   depthChips.appendChild(b);
 });
@@ -541,14 +541,14 @@ function renderBuilder() {
   const note = $('#mixNote');
   note.hidden = !mixedHere;
   if (mixedHere) {
-    note.innerHTML = `<b>Your mix</b> ${p.layers.map(l => `<span><i style="background-image:url(${thumbURL(state.mix[l].style, state.mix[l].colour, 60)})"></i>${LAYER_NAMES[l]} — ${lookName(state.mix[l])}</span>`).join('')}
+    note.innerHTML = `<b class="heading-6">Your mix</b> ${p.layers.map(l => `<span><i style="background-image:url(${thumbURL(state.mix[l].style, state.mix[l].colour, 60)})"></i>${LAYER_NAMES[l]}: ${lookName(state.mix[l])}</span>`).join('')}
       <button type="button" id="unmix">Use one print for all</button>`;
     $('#unmix').onclick = () => applyLook(primary.style, primary.colour);
   }
   sizeChips.innerHTML = '';
   p.sizes.forEach(s => {
     const b = document.createElement('button'); b.className = 'chip' + (s.id === state.b.size ? ' on' : '');
-    b.innerHTML = `${s.name}<small>${s.dim}</small>`;
+    b.innerHTML = `${s.name}<small class="caption-5">${s.dim}</small>`;
     b.onclick = () => { state.b.size = s.id; renderBuilder(); };
     sizeChips.appendChild(b);
   });
@@ -556,7 +556,7 @@ function renderBuilder() {
   $('#depthField').style.display = p.depth ? '' : 'none';
   $$('.chip', depthChips).forEach(b => b.classList.toggle('on', b.dataset.id === state.b.depth));
   const size = p.sizes.find(s => s.id === state.b.size);
-  $('#sumName').textContent = `${p.name} — ${size.name}`;
+  $('#sumName').textContent = `${p.name}, ${size.name}`;
   $('#sumIncl').textContent = `${setDescription(p)} · ${inclText(p, size.id)}${p.depth ? ` · ${state.b.depth}" depth` : ''}`;
   $('#sumPrice').textContent = inr(unitPrice() * state.b.qty);
   $('#qVal').textContent = state.b.qty;
@@ -579,9 +579,9 @@ $('#mGo').onclick = () => {
   if (h) depth = h <= 6.5 ? '6' : h <= 8.5 ? '8' : '10';
   state.b.depth = depth;
   const notes = [];
-  if (Math.abs(best.w - w) > 4) notes.push(`your width is ${Math.abs(best.w - w)} in off a standard size — message us for a custom fit`);
-  if (l && l > 80) notes.push('your mattress is longer than 78 in — we can cut a custom length');
-  if (h && h > 10.5) notes.push('extra-deep mattress — we\'ll add a deeper pocket on request');
+  if (Math.abs(best.w - w) > 4) notes.push(`your width is ${Math.abs(best.w - w)} in off a standard size, so message us for a custom fit`);
+  if (l && l > 80) notes.push('your mattress is longer than 78 in, and we can cut a custom length');
+  if (h && h > 10.5) notes.push('your mattress is extra deep, and we can add a deeper pocket on request');
   out.innerHTML = `<b>${best.name} with a ${depth} inch pocket.</b> We have selected it for you.${notes.length ? `<br><small>Note: ${notes.join('; ')}.</small>` : ''}`;
   renderBuilder();
   chime();
@@ -593,7 +593,7 @@ Object.entries(STYLES).forEach(([id, s], i) => {
   const el = document.createElement('article');
   el.className = 'print reveal';
   let cur = LOOKS.find(l => l.style === id)?.colour || 'gulabi';
-  el.innerHTML = `<div class="tile img-reveal"><div class="loupe"></div></div><div class="info"><h3>${s.name}</h3><p>${s.note}</p><div class="dots"></div><button class="view">View on the bed ↑</button></div>`;
+  el.innerHTML = `<div class="tile img-reveal"><div class="loupe"></div></div><div class="info"><h3 class="heading-6">${s.name}</h3><p class="body-6">${s.note}</p><div class="dots"></div><button class="view title-4">See it on the bed</button></div>`;
   const tile = el.querySelector('.tile'), dots = el.querySelector('.dots'), loupe = el.querySelector('.loupe');
   const paint = () => {
     tile.style.backgroundImage = `url(${thumbURL(id, cur, 240)})`;
@@ -633,22 +633,29 @@ function saveBag() { try { localStorage.setItem('rangsaaz-bag', JSON.stringify(s
 function renderBag() {
   const list = $('#bagList');
   $('#bagCount').textContent = state.bag.reduce((a, i) => a + i.qty, 0);
-  if (!state.bag.length) { list.innerHTML = '<li class="empty">Your bag is empty — build a set to begin.</li>'; }
+  if (!state.bag.length) {
+    list.innerHTML = `<li class="empty"><span class="empty-art" style="--m:url(${motifURL('gulab', 'gulabi')})" aria-hidden="true"></span>
+      <b class="heading-5">Your bag is empty</b><p class="body-6">Choose a print and a size, and your set will wait here until you order.</p>
+      <button class="btn line button-md" id="emptyBuild">Build your set</button></li>`;
+    $('#emptyBuild').onclick = () => { openBag(false); scrollToTarget($('#build')); };
+  }
   else list.innerHTML = state.bag.map((it, i) => `
     <li><i style="background-image:url(${thumbURL(it.style, it.colour, 80)})"></i>
-      <div><b>${it.name}</b><small>${it.desc}</small><small>Qty ${it.qty} · ${inr(it.price * it.qty)}</small></div>
-      <button data-i="${i}">Remove</button></li>`).join('');
+      <div><b class="heading-6">${it.name}</b><small class="caption-2">${it.desc}</small><small class="caption-2">Qty ${it.qty} · ${inr(it.price * it.qty)}</small></div>
+      <button class="caption-4" data-i="${i}">Remove</button></li>`).join('');
   $$('button[data-i]', list).forEach(b => b.onclick = () => { state.bag.splice(+b.dataset.i, 1); saveBag(); renderBag(); });
   const total = state.bag.reduce((a, i) => a + i.price * i.qty, 0);
   $('#bagTotal').textContent = inr(total);
-  const msg = 'Hello Rangsaaz! I would like to order:\n' + state.bag.map(it => `• ${it.qty} × ${it.name} — ${it.desc} (${inr(it.price * it.qty)})`).join('\n') + `\nTotal: ${inr(total)}`;
-  $('#bagCheckout').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  const msg = 'Hello Rangsaaz, I would like to order:\n' + state.bag.map(it => `• ${it.qty} × ${it.name}: ${it.desc} (${inr(it.price * it.qty)})`).join('\n') + `\nTotal: ${inr(total)}`;
+  const co = $('#bagCheckout'), empty = !state.bag.length;
+  co.classList.toggle('off', empty); co.setAttribute('aria-disabled', empty); co.tabIndex = empty ? -1 : 0;
+  if (empty) co.removeAttribute('href'); else co.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
 }
 $('#addBag').onclick = () => {
   const p = product(state.b.prod), size = p.sizes.find(s => s.id === state.b.size);
   const primary = state.mix[p.layers[0]];
   state.bag.push({
-    name: `${p.name} — ${size.name}`, style: primary.style, colour: primary.colour, qty: state.b.qty, price: unitPrice(),
+    name: `${p.name}, ${size.name}`, style: primary.style, colour: primary.colour, qty: state.b.qty, price: unitPrice(),
     desc: `${setDescription(p)}${p.depth ? `, ${state.b.depth}" depth` : ''}`,
   });
   saveBag(); renderBag(); chime();
@@ -679,7 +686,7 @@ $('#bagBtn').onclick = () => openBag(true);
 $('#bagClose').onclick = () => openBag(false);
 bagEl.addEventListener('click', e => { if (e.target === bagEl) openBag(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape') openBag(false); });
-$('#waFooter').href = 'https://wa.me/?text=' + encodeURIComponent('Hello Rangsaaz! I have a question about your bedding.');
+$('#waFooter').href = 'https://wa.me/?text=' + encodeURIComponent('Hello Rangsaaz, I have a question about your bedding.');
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2400); }
 
@@ -821,29 +828,85 @@ function layerHint() {
   seq.forEach((l, i) => setTimeout(() => { if (!hoverLayer && state.mode === 'looks') scene.setHover(l); }, 3600 + i * 650));
 }
 
-// ---------------- FAQ: answers open and close with a measured height animation ----------------
+// ---------------- FAQ: the answer rises and fades in; only transform and opacity animate ----------------
 $$('.faq-list details').forEach(d => {
   const sum = d.querySelector('summary'), body = d.querySelector('.faq-a');
   let anim = null;
   sum.addEventListener('click', e => {
     e.preventDefault();
-    if (reduceMotion) { d.open = !d.open; return; }
     anim?.cancel();
     const opening = !d.open;
-    const from = d.open ? body.offsetHeight : 0;
     if (opening) d.open = true;
-    const to = opening ? body.scrollHeight : 0;
-    anim = body.animate([{ height: from + 'px', opacity: opening ? 0 : 1 }, { height: to + 'px', opacity: opening ? 1 : 0 }],
-      { duration: 600, easing: 'cubic-bezier(.22,.8,.18,1)' });
+    const move = reduceMotion ? [] : [{ transform: 'translate3d(0,-8px,0)' }, { transform: 'none' }];
+    const frames = [{ opacity: 0, ...move[0] }, { opacity: 1, ...move[1] }];
+    anim = body.animate(opening ? frames : frames.reverse(), { duration: opening ? 500 : 300, easing: 'cubic-bezier(.22,1,.36,1)' });
     anim.onfinish = () => { if (!opening) d.open = false; anim = null; };
   });
 });
+
+// ---------------- mobile menu: full height panel, links arrive one after another ----------------
+const menuBtn = $('#menuBtn'), menu = $('#menu');
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menu.setAttribute('aria-hidden', !open);
+  menu.inert = !open;
+  if (open) { nav.classList.remove('away'); navHidden = false; lenis?.stop(); } else lenis?.start();
+}
+menu.inert = true;
+$$('#menu a').forEach((a, i) => a.style.setProperty('--d', `${Math.min(i * 60, 400)}ms`));
+menuBtn.onclick = () => setMenu(!document.body.classList.contains('menu-open'));
+$$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); } });
+stacked.addEventListener?.('change', () => { if (!stacked.matches) setMenu(false); });
+
+// ---------------- scrollspy: the nav marks the section you are reading ----------------
+const spyLinks = $$('.nav-links a, #menu a');
+const spyTargets = [...new Set(spyLinks.map(a => a.getAttribute('href')))].map(h => $(h)).filter(Boolean);
+const spyIO = new IntersectionObserver(es => {
+  es.forEach(e => { e.target.dataset.seen = e.isIntersecting ? 1 : ''; });
+  const cur = spyTargets.find(t => t.dataset.seen);
+  spyLinks.forEach(a => {
+    const on = cur && a.getAttribute('href') === '#' + cur.id;
+    a.classList.toggle('on', !!on);
+    on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+spyTargets.forEach(t => spyIO.observe(t));
+
+// ---------------- tagline: each word warms from muted to full colour as it crosses the line ----------------
+const tagEl = $('#taglineText');
+if (tagEl) {
+  tagEl.innerHTML = tagEl.innerHTML.split(/(<br>)/).map(part => part === '<br>' ? part
+    : part.split(/(\s+)/).map(w => /\S/.test(w) ? `<span class="w">${w}</span>` : w).join('')).join('');
+  const words = $$('.w', tagEl);
+  let lit = -1, tagQueued = false;
+  const tagUpdate = () => {
+    tagQueued = false;
+    const r = tagEl.getBoundingClientRect(), vh = innerHeight;
+    const prog = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.4));
+    const n = reduceMotion ? words.length : Math.round(prog * words.length);
+    if (n === lit) return;
+    words.forEach((w, i) => { if ((i < n) !== (i < lit)) w.classList.toggle('lit', i < n); });
+    lit = n;
+  };
+  const tagIO = new IntersectionObserver(es => {
+    const on = es[0].isIntersecting;
+    on ? addEventListener('scroll', tagOnScroll, { passive: true }) : removeEventListener('scroll', tagOnScroll);
+    tagUpdate();
+  });
+  function tagOnScroll() { if (!tagQueued) { tagQueued = true; requestAnimationFrame(tagUpdate); } }
+  tagIO.observe(tagEl);
+}
 
 // ---------------- newsletter (front-end only until a mailing service is connected) ----------------
 $('#newsForm').addEventListener('submit', e => {
   e.preventDefault();
   const input = $('#newsEmail'), msg = $('#newsMsg');
-  if (!input.checkValidity() || !input.value) { msg.textContent = 'Please enter a valid email address.'; input.focus(); return; }
+  const bad = !input.checkValidity() || !input.value;
+  input.setAttribute('aria-invalid', bad); msg.classList.toggle('err', bad);
+  if (bad) { msg.textContent = input.value ? 'That email address looks incomplete. Check it and try again.' : 'Enter your email address to join the list.'; input.focus(); return; }
   msg.textContent = 'Thank you. You are on the list.';
   input.value = '';
 });
@@ -855,7 +918,8 @@ async function runLoader() {
   // leave only when the timeline has played, the first frame is drawn and the warm-up is done
   const minShown = new Promise(r => setTimeout(r, Math.max(0, (reduceMotion ? 300 : 3000) - (performance.now() - loaderT0))));
   const drained = new Promise(r => { const chk = () => (jobs.length ? setTimeout(chk, 80) : r()); chk(); });
-  await Promise.all([minShown, scene ? scene.ready : null, Promise.race([drained, new Promise(r => setTimeout(r, 5500))])]);
+  const sceneReady = scene ? Promise.race([scene.ready, new Promise(r => setTimeout(r, 8000))]) : null;
+  await Promise.all([minShown, sceneReady, Promise.race([drained, new Promise(r => setTimeout(r, 5500))])]);
   loader.classList.add('done');
   document.body.classList.add('ready');
   document.body.classList.remove('locked');

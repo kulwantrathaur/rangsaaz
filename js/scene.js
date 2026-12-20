@@ -484,7 +484,7 @@ export function createBedScene(canvas, labelEls = {}) {
       tw.fn(k);
       if (k >= 1) { tweens.splice(i, 1); tw.done && tw.done(); }
     }
-    if (!state.running) return;
+    if (!state.running && !readyRes) return; // the first frame always draws, so the loader can leave
 
     if (state.introStart > 0) state.intro = clamp((now - state.introStart) / 3000);
     const I = state.intro;

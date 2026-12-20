@@ -10,8 +10,8 @@ export const COLOURS = {
 };
 
 export const STYLES = {
-  gulab: { name: 'Gulab Butti', note: 'Rose sprigs, hand-blocked in Sanganer' },
-  jaal:  { name: 'Dabu Jaal',   note: 'Mud-resist trellis from Bagru' },
+  gulab: { name: 'Gulab Butti', note: 'Rose sprigs, block printed in Sanganer' },
+  jaal:  { name: 'Dabu Jaal',   note: 'A mud resist trellis from Bagru' },
   mor:   { name: 'Mor Bagh',    note: 'A garden of dancing peacocks' },
   keri:  { name: 'Keri',        note: 'The classic Jaipuri paisley' },
   patta: { name: 'Patta',       note: 'Scattered leaves, printed by hand' },
