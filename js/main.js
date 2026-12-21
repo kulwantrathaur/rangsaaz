@@ -65,12 +65,16 @@ function inclText(p, sizeId) {
   return p.incl;
 }
 
+// ?still renders every animation at its end state (used for the share image)
+const still = new URLSearchParams(location.search).has('still');
+if (still) document.documentElement.classList.add('still');
+
 // ---------------- state ----------------
 const state = {
   look: { ...LOOKS[0] },                       // the "current" look: drives the colour theme
   mix: { sheet: { ...LOOKS[0] }, pillow: { ...LOOKS[0] }, quilt: { ...LOOKS[0] } },
   mode: 'looks', layer: 'all', origin: {},
-  auto: true,
+  auto: !still,
   b: { prod: 'complete', size: 'queen', depth: '8', qty: 1 },
   bag: [],
 };
@@ -808,7 +812,9 @@ buildJaali(jaaliEl);
 let arch = null, jaaliSize = 0, jaaliOn = false;
 function layoutHaveli() {
   const r = heroSlotEl.getBoundingClientRect();
-  const h = Math.max(200, r.height * 0.96), w = Math.min(r.width * 0.8, h * 0.94);
+  const air = parseFloat(getComputedStyle(heroSlotEl).marginTop) || 0;
+  // stacked, the copy sits right above the slot: leave room for the finial inside it
+    const h = Math.max(200, stacked.matches ? r.height + air - 2 * Math.max(10, r.width * 0.036) - 14 : r.height * 0.96), w = Math.min(r.width * 0.8, h * 0.94);
   const m = Math.max(10, w * 0.045);
   sizeArch(w, h);
   arch = { w, h, m };

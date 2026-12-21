@@ -71,14 +71,24 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 .kicker{letter-spacing:.16em;text-transform:uppercase;color:var(--deep);transition:color var(--dye) var(--ease)}
+.kicker::before{content:"";display:inline-block;width:6px;height:6px;margin:0 12px 2px 0;background:var(--gold);transform:rotate(45deg);vertical-align:middle}
+/* ?still: every animation at its end state, for share images */
+.still *,.still *::before,.still *::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important}
 .ph{width:20px;height:20px;flex:none;display:block}
 
 /* ---------- loader: one CSS timeline of transforms and opacity, played by the compositor ---------- */
-.loader{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-items:center;
-  transition:transform 1100ms var(--ease);will-change:transform}
-.loader.done{transform:translate3d(0,-100%,0)}
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;perspective:1800px}
+/* two haveli doors: they swing open onto the arch */
+.loader::before,.loader::after{content:"";position:absolute;top:0;bottom:0;width:50.2%;background:var(--paper);
+  box-shadow:inset 0 0 0 14px var(--paper),inset 0 0 0 15px var(--gold);
+  transition:transform 1300ms cubic-bezier(.65,0,.25,1);will-change:transform;backface-visibility:hidden}
+.loader::before{left:0;transform-origin:0 50%}
+.loader::after{right:0;transform-origin:100% 50%}
+.loader.done::before{transform:rotateY(96deg)}
+.loader.done::after{transform:rotateY(-96deg)}
+.loader-inner{position:relative;z-index:1}
 .loader-inner{display:flex;flex-direction:column;align-items:center;gap:var(--s-24);transition:transform 1100ms var(--ease),opacity 600ms var(--ease)}
-.loader.done .loader-inner{transform:translate3d(0,30vh,0);opacity:0}
+.loader.done .loader-inner{transform:scale(.94);opacity:0;transition-duration:500ms}
 .stamp-row{position:relative;display:flex;gap:var(--s-16);height:120px;align-items:flex-end}
 .imp{width:96px;height:96px;background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0;transform:scale(1.2)}
 .block{position:absolute;left:0;top:-70px;width:96px;height:54px;border-radius:4px;background:#734426;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 10px 20px rgba(60,30,10,.25)}
@@ -488,7 +498,7 @@ td:first-child{font-weight:600}
 /* =========================================================
    Haveli layers: the dye wash, the arch around the bed, the jaali behind the layers
    ========================================================= */
-.wash{position:absolute;border-radius:50%;transform:scale(0);will-change:transform;pointer-events:none}
+.wash{position:absolute;border-radius:47% 53% 41% 59% / 56% 44% 56% 44%;transform:scale(0);will-change:transform;pointer-events:none}
 body.washing{background-color:var(--wash-old)!important;transition:none!important}
 body.washed{transition:none!important}
 body.washing .hero-picker{background:transparent;transition:none}
@@ -532,6 +542,8 @@ body.washing .hero-picker{background:transparent;transition:none}
 .c-mid path{fill:color-mix(in srgb,#d98b72 74%,var(--deep));transition:fill var(--dye) var(--ease)}
 .c-mid .c-win{fill:color-mix(in srgb,#f8e6d6 88%,var(--deep))}
 .c-gate{top:0;height:100%;transform-origin:50% 60%}
+.c-gate.tall{display:none}
+@media (max-aspect-ratio:3/4){.c-gate.wide{display:none}.c-gate.tall{display:block}}
 .g-frame{fill:var(--deep);transition:fill var(--dye) var(--ease)}
 .g-line{fill:none;stroke:var(--gold);stroke-width:2.5}
 .g-rose{fill:var(--gold);opacity:.55}
@@ -582,7 +594,7 @@ body.washing .hero-picker{background:transparent;transition:none}
   .c-far{height:34%}.c-mid{height:30%}
   .c-sun{left:58%;top:44%;width:30vmin;height:30vmin}
   .city-copy{top:22%}
-  .k1{width:30px;left:8%;top:66%}.k2{width:24px;left:74%;top:6%}.k3{display:none}
+  .k1{width:30px;left:8%;top:66%}.k2{width:24px;left:76%;top:64%}.k3{display:none}
 }
 
 /* =========================================================
@@ -664,6 +676,12 @@ body.night::before{opacity:1}
   .builder-preview{position:relative;top:0}
   .fit{grid-template-columns:1fr;gap:var(--s-40)}
 }
+/* tablets: the arch rises into a little extra air above the bed */
+@media (min-width:700px) and (max-width:1023px), (min-width:700px) and (max-aspect-ratio:1/1){.hero .slot{margin-top:72px}}
+@media (min-width:700px) and (max-aspect-ratio:3/4){
+  .c-sun{left:54%}
+  .k1{left:21%;top:66%}.k2{left:72%;top:60%}.k3{display:none}
+}
 @media (max-width:1023px) and (min-width:700px){
   .steps{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-32)}
   .steps li p{display:block}
@@ -736,6 +754,7 @@ body.night::before{opacity:1}
   .strip i{opacity:1;transform:none}
   .jaali-svg{animation:none}
   .loader.done{transform:none;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}
+  .loader.done::before,.loader.done::after{transform:none}
   .toast{transform:translate(-50%,0);opacity:0;transition:opacity var(--dur-h) var(--ease)}
   .toast.on{opacity:1}
   .tagline .w{opacity:1}

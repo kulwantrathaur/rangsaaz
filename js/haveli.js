@@ -105,7 +105,7 @@ export function buildJaali(host) {
 let washes = [];
 export function dyeWash(stage, x, y, colour, ink) {
   const R = Math.max(Math.hypot(x, y), Math.hypot(innerWidth - x, y), Math.hypot(x, innerHeight - y), Math.hypot(innerWidth - x, innerHeight - y));
-  const base = 160, s = (R / (base / 2)) * 1.08;
+  const base = 160, s = (R / (base / 2)) * 1.3; // the blob's narrow side still has to cover
   const mk = (cls, bg) => {
     const d = document.createElement('div');
     d.className = cls;
@@ -115,8 +115,8 @@ export function dyeWash(stage, x, y, colour, ink) {
   };
   const ring = mk('wash ring', ink), fill = mk('wash', colour);
   const ease = 'cubic-bezier(.22,1,.36,1)';
-  ring.animate([{ transform: 'scale(0)', opacity: 0.2 }, { transform: `scale(${s * 1.04})`, opacity: 0 }], { duration: 900, easing: ease, fill: 'forwards' });
-  const a = fill.animate([{ transform: 'scale(0)' }, { transform: `scale(${s})` }], { duration: 1300, easing: ease, delay: 70, fill: 'forwards' });
+  ring.animate([{ transform: 'scale(0) rotate(0deg)', opacity: 0.2 }, { transform: `scale(${s * 1.04}) rotate(-30deg)`, opacity: 0 }], { duration: 900, easing: ease, fill: 'forwards' });
+  const a = fill.animate([{ transform: 'scale(0) rotate(0deg)' }, { transform: `scale(${s}) rotate(48deg)` }], { duration: 1300, easing: ease, delay: 70, fill: 'forwards' });
   const rec = { ring, fill };
   washes.push(rec);
   return a.finished.then(() => {
@@ -202,15 +202,15 @@ function midLayer() {
   return { vb: `0 0 ${W} ${H}`, d: body, win };
 }
 
-function gateLayer() {
-  // the gate we look through, in the colour of the chosen dye
-  const W = 1600, H = 1000, aw = 1080, ah = 900;
+function gateLayer(tall) {
+  // the gate we look through, in the colour of the chosen dye; phones get one drawn for a tall screen
+  const [W, H, aw, ah] = tall ? [640, 1000, 410, 880] : [1600, 1000, 1080, 900];
   const ax = (W - aw) / 2, ay = H - ah;
-  const hole = archPath(aw, ah, { lobes: 9, depth: 0.2, x0: ax, y0: ay, spring: 0.4 });
+  const hole = archPath(aw, ah, { lobes: 9, depth: 0.2, x0: ax, y0: ay, spring: tall ? 0.24 : 0.4 });
   const frame = `M0,0 L${W},0 L${W},${H} L0,${H} Z ` + hole;
-  const line = archPath(aw + 36, ah + 18, { lobes: 1, depth: 0, x0: ax - 18, y0: ay - 18, spring: 0.41 });
+  const line = archPath(aw + 36, ah + 18, { lobes: 1, depth: 0, x0: ax - 18, y0: ay - 18, spring: tall ? 0.25 : 0.41 });
   let roses = '';
-  [[ax - 130, ay + 120], [ax + aw + 130, ay + 120]].forEach(([x, y]) => {
+  (tall ? [] : [[ax - 130, ay + 120], [ax + aw + 130, ay + 120]]).forEach(([x, y]) => {
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2;
       roses += `M${f(x)},${f(y)} Q${f(x + Math.cos(a - 0.4) * 40)},${f(y + Math.sin(a - 0.4) * 40)} ${f(x + Math.cos(a) * 54)},${f(y + Math.sin(a) * 54)} Q${f(x + Math.cos(a + 0.4) * 40)},${f(y + Math.sin(a + 0.4) * 40)} ${f(x)},${f(y)} Z `;
@@ -222,7 +222,7 @@ function gateLayer() {
 const kite = (c1, c2) => `<svg viewBox="-30 -40 60 150" aria-hidden="true"><path d="M0,-36 L24,0 L0,40 L-24,0 Z" fill="${c1}"/><path d="M0,-36 L0,40 M-24,0 L24,0" stroke="${c2}" stroke-width="1.5" fill="none"/><path d="M0,-36 L24,0 L0,0 Z" fill="${c2}" opacity=".55"/><path d="M0,40 C10,60 -10,78 4,100" stroke="${c2}" stroke-width="1.5" fill="none"/><path d="M-4,46 l8,6 l-8,6 Z M-2,66 l8,6 l-8,6 Z" fill="${c1}"/></svg>`;
 
 export function buildCity(host) {
-  const far = farLayer(), mid = midLayer(), gate = gateLayer();
+  const far = farLayer(), mid = midLayer(), gate = gateLayer(false), tall = gateLayer(true);
   host.insertAdjacentHTML('afterbegin', `
     <div class="c-layer c-sun" aria-hidden="true"><i></i></div>
     <div class="c-layer c-kites" aria-hidden="true">
@@ -233,8 +233,10 @@ export function buildCity(host) {
     <svg class="c-layer c-far" viewBox="${far.vb}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="${far.d}"/></svg>
     <svg class="c-layer c-mid" viewBox="${mid.vb}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="${mid.d}"/><path class="c-win" d="${mid.win}"/></svg>`);
   host.insertAdjacentHTML('beforeend', `
-    <svg class="c-layer c-gate" viewBox="${gate.vb}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path class="g-frame" fill-rule="evenodd" d="${gate.frame}"/><path class="g-line" d="${gate.line}"/><path class="g-rose" d="${gate.roses}"/></svg>`);
+    <svg class="c-layer c-gate wide" viewBox="${gate.vb}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="g-frame" fill-rule="evenodd" d="${gate.frame}"/><path class="g-line" d="${gate.line}"/><path class="g-rose" d="${gate.roses}"/></svg>
+    <svg class="c-layer c-gate tall" viewBox="${tall.vb}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="g-frame" fill-rule="evenodd" d="${tall.frame}"/><path class="g-line" d="${tall.line}"/></svg>`);
   // kites only move while the city is on screen
   const io = new IntersectionObserver(es => host.classList.toggle('live', es[0].isIntersecting));
   io.observe(host);
